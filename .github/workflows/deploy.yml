@@ -30,9 +30,20 @@ jobs:
           node-version: 22
           cache: npm
 
-  - name: Install dependencies
-  run: npm install --include=optional --package-lock=false
+      - name: Update npm
+        run: npm install -g npm@latest
 
+      - name: Check Node and npm versions
+        run: |
+          node --version
+          npm --version
+          npm config get omit
+
+      - name: Install dependencies
+        run: |
+          rm -rf node_modules
+          rm -f package-lock.json
+          npm install --include=optional
 
       - name: Build Angular application
         run: npx ng build --configuration production --base-href /product-tracking-system/
