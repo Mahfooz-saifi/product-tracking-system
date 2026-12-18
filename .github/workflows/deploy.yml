@@ -30,8 +30,8 @@ jobs:
           node-version: 22
           cache: npm
 
-    - name: Install dependencies
-  run: npm install --include=optional
+      - name: Install dependencies
+        run: npm install --include=optional
 
       - name: Build Angular application
         run: npx ng build --configuration production --base-href /product-tracking-system/
