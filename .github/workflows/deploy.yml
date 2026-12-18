@@ -30,8 +30,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm install --include=optional
+  - name: Install dependencies
+  run: npm install --include=optional --package-lock=false
 
 
       - name: Build Angular application
