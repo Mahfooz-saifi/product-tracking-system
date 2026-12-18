@@ -1,0 +1,325 @@
+<!-- signin-form.component.html -->
+
+<div
+  class="login-bg relative min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200">
+
+  <!-- TOP BUTTONS -->
+  <div class="absolute right-6 top-6 z-50 flex items-center gap-3">
+
+    <!-- Login Button -->
+<button
+  (click)="showLoginCard = true"
+  class="rounded-lg bg-blue-600 px-6 py-2  font-semibold text-white shadow-md transition-all duration-200 hover:bg-blue-700 hover:shadow-lg active:scale-95">
+  LogIn
+</button>
+
+    <!-- Public User -->
+    <!-- <button
+      routerLink="/auth/public-user"
+      class="rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white shadow-md transition duration-200 hover:bg-blue-700">
+
+      Public Login
+
+    </button> -->
+
+  </div>
+
+  <!-- LOGIN CARD -->
+
+  @if (showLoginCard) {
+
+  <div
+    class="relative w-80 max-w-sm overflow-hidden rounded-2xl border border-slate-700 bg-black/90 p-5 shadow-2xl backdrop-blur-xl">
+
+    <!-- Glow -->
+    <div class="absolute -top-16 -right-16 h-28 w-28 rounded-full bg-slate-700/20 blur-3xl"></div>
+
+    <div class="absolute -bottom-16 -left-16 h-28 w-28 rounded-full bg-slate-600/20 blur-3xl"></div>
+
+    <div class="relative z-10">
+
+      <!-- Heading -->
+      <div class="mb-4 text-center">
+
+        <h1 class="text-2xl font-bold tracking-wide text-white">
+          Sign In
+        </h1>
+
+        <p class="mt-1 text-xs text-slate-400">
+          Department Login Portal
+        </p>
+
+      </div>
+
+      <!-- FORM -->
+
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="login()"
+        class="space-y-4">
+
+        <!-- USERNAME -->
+        <div>
+
+          <!-- <app-label> -->
+
+            <label>
+
+            <span class="text-sm text-slate-200">
+
+              Username
+
+            </span>
+
+            <span class="text-red-500">
+
+              *
+
+            </span>
+</label>
+          <!-- </app-label> -->
+
+          <!-- TAILWIND INPUT -->
+          <input
+            type="text"
+            formControlName="userName"
+            placeholder="Enter username"
+            class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30" />
+
+        </div>
+
+        <!-- PASSWORD -->
+        <div>
+
+          <!-- <app-label> -->
+
+            <span class="text-sm text-slate-200">
+
+              Password
+
+            </span>
+
+            <span class="text-red-500">
+
+              *
+
+            </span>
+
+          <!-- </app-label> -->
+
+          <div class="relative">
+
+            <!-- TAILWIND PASSWORD INPUT -->
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter password"
+              class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30" />
+
+            <!-- Toggle -->
+            <span
+              (click)="togglePasswordVisibility()"
+              class="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-sm text-slate-300 hover:text-white">
+
+              @if (showPassword) {
+
+              👁️
+
+              } @else {
+
+              👁️‍🗨️
+
+              }
+
+            </span>
+
+          </div>
+
+        </div>
+
+
+<!-- ================= Captcha ================= -->
+<div>
+
+  <!-- Label -->
+  <label class="mb-2 block text-sm font-medium text-slate-200">
+    Captcha
+    <span class="text-red-500">*</span>
+  </label>
+
+  <!-- Inline Row -->
+  <div class="flex items-start gap-3">
+
+    <!-- Captcha Image -->
+    <div
+      class="flex h-12 w-[100px] shrink-0 items-center justify-center rounded-xl border border-slate-600 bg-slate-900 p-2">
+
+      @if (captchaImage) {
+
+        <img
+          [src]="captchaImage"
+          alt="Captcha"
+          class="h-full w-full object-contain" />
+
+      } @else {
+
+        <div class="h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700"></div>
+
+      }
+
+    </div>
+
+    <!-- Input -->
+    <div class="flex-1">
+
+      <input
+        type="text"
+        formControlName="captcha"
+        maxlength="6"
+        autocomplete="off"
+        placeholder="Enter Captcha"
+        class="h-12 w-full rounded-xl border border-slate-600 bg-slate-900 px-4 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30" />
+
+      @if (loginForm.get('captcha')?.touched &&
+      loginForm.get('captcha')?.invalid) {
+
+        <p class="mt-1 text-xs text-red-500">
+          Captcha is required.
+        </p>
+
+      }
+
+    </div>
+
+    <!-- Refresh -->
+    <button
+      type="button"
+      (click)="refreshCaptcha()"
+      [disabled]="isLoading"
+      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-600 bg-slate-900 hover:bg-slate-800">
+
+      @if (!isLoading) {
+        <!-- <i class="fa-solid fa-rotate-right"></i> -->
+
+         <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="h-5 w-5 text-indigo-600">
+
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+
+        </svg>
+      } @else {
+        <div class="h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700"></div>
+      }
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ================= End Captcha ================= -->
+        
+        <!-- Remember -->
+        <div class="flex items-center justify-between text-xs">
+
+          <!-- <app-checkbox
+            [(checked)]="isChecked"
+            label="Remember" /> -->
+
+          <!-- <a
+            routerLink="/reset-password"
+            class="text-slate-600 transition hover:text-slate-900" routerLink="/forget-password">
+
+            Forgot?
+
+          </a> -->
+
+          <a
+  routerLink="/auth/login/forget-password"
+  class="text-slate-300 transition hover:text-white">
+
+  Forgot Password?
+
+</a>
+
+        </div>
+
+        <!-- ERROR -->
+        @if (errorMessage) {
+
+        <p class="text-xs text-red-500">
+
+          {{ errorMessage }}
+
+        </p>
+
+        }
+
+        <!-- SUBMIT -->
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition duration-200 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70">
+
+          @if (!isLoading) {
+
+          <span>
+
+            Sign In
+
+          </span>
+
+          } @else {
+
+          <div class="flex items-center justify-center gap-2">
+
+            <svg
+              class="h-4 w-4 animate-spin"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24">
+
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"></circle>
+
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+
+            </svg>
+
+            <span>
+
+              Signing In...
+
+            </span>
+
+          </div>
+
+          }
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  }
+
+</div>

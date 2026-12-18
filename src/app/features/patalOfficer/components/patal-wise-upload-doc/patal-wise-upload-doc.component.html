@@ -1,0 +1,131 @@
+<h1 class="mb-6 text-center text-3xl font-bold text-blue-900">
+    Upload Patal Wise Document
+</h1>
+
+<form
+    [formGroup]="patalForm"
+    (ngSubmit)="sendToPatal()"
+    class="space-y-6 rounded-2xl bg-white p-6 shadow">
+
+    <!-- Upload Document -->
+
+    <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-lg">
+
+        <div class="mb-6 flex items-center justify-between">
+
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">
+                    Upload Supporting Document
+                </h2>
+
+                <p class="text-gray-500">
+                    PDF
+                </p>
+            </div>
+
+            <div
+                class="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-3xl">
+                📄
+            </div>
+
+        </div>
+
+        <label
+            class="group relative flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-blue-300 bg-gradient-to-br from-blue-50 to-indigo-50 p-10 transition-all hover:border-blue-500">
+
+            <div
+                class="mb-5 flex h-24 w-24 items-center justify-center rounded-3xl bg-white text-5xl shadow-lg">
+                📂
+            </div>
+
+            <h3 class="text-xl font-bold">
+                Select Document
+            </h3>
+
+            <p class="mt-2 text-gray-500">
+              Only PDF file Supported  (File limit 2 Mb)
+            </p>
+
+            <input
+                type="file"
+                accept=".pdf"
+                class="hidden"
+                (change)="onFileChange($event)">
+        </label>
+
+        @if (selectedFile) {
+
+        <div class="mt-6 rounded-2xl border border-green-200 bg-green-50 p-5">
+
+            <div class="flex items-center gap-3">
+
+                <div class="text-3xl">
+                    ✅
+                </div>
+
+                <div>
+
+                    <h3 class="font-semibold text-green-700">
+                        {{ selectedFile.name }}
+                    </h3>
+
+                    <p class="text-sm text-green-600">
+                        File Selected Successfully
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        }
+
+    </div>
+
+    <!-- Remark -->
+
+    <div>
+
+        <label
+            for="remark"
+            class="mb-2 block font-semibold">
+
+            Remark
+        </label>
+
+        <textarea
+            id="remark"
+            rows="4"
+            formControlName="PatalResolutionRemark"
+            placeholder="Enter remark..."
+            class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500">
+        </textarea>
+
+        @if (patalForm.get('PatalResolutionRemark')?.touched &&
+        patalForm.get('PatalResolutionRemark')?.invalid) {
+
+        <p class="mt-1 text-sm text-red-600">
+            Remark is required.
+        </p>
+
+        }
+
+    </div>
+
+    <!-- Submit -->
+
+    <div class="flex justify-end">
+
+        <button
+            type="submit"
+           
+            class="rounded-lg bg-green-600 px-8 py-3 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400">
+
+            Save
+
+        </button>
+
+    </div>
+
+</form>

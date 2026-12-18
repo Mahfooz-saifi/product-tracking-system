@@ -1,0 +1,371 @@
+<div class="min-h-screen bg-slate-50 p-4 md:p-6">
+
+  <!-- HEADER -->
+
+  <div
+    class="mb-6 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-800 to-slate-900 p-6 shadow-xl"
+  >
+
+    <div
+      class="flex flex-col justify-between gap-5 lg:flex-row lg:items-center"
+    >
+
+      <div>
+
+        <div
+          class="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-orange-400"
+        >
+
+          <span
+            class="h-2 w-2 animate-ping rounded-full bg-emerald-400"
+          ></span>
+
+          GPS LIVE TRACKING
+
+        </div>
+
+
+        <h1
+          class="text-2xl font-bold text-white md:text-3xl"
+        >
+          Live Field Officer Monitoring
+        </h1>
+
+
+        <p
+          class="mt-2 text-sm text-slate-300"
+        >
+          Real-time human movement tracking, geofence monitoring
+          and live field inspection status.
+        </p>
+
+      </div>
+
+
+      <div class="flex gap-3">
+
+        <!-- INSIDE -->
+
+        <div
+          class="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3"
+        >
+
+          <p class="text-xs text-emerald-300">
+            INSIDE GEOFENCE
+          </p>
+
+          <p class="mt-1 text-2xl font-bold text-white">
+            {{ getInsideCount() }}
+          </p>
+
+        </div>
+
+
+        <!-- OUTSIDE -->
+
+        <div
+          class="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3"
+        >
+
+          <p class="text-xs text-rose-300">
+            OUTSIDE
+          </p>
+
+          <p class="mt-1 text-2xl font-bold text-white">
+            {{ getOutsideCount() }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MAIN CONTENT -->
+
+  <div
+    class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]"
+  >
+
+
+    <!-- MAP CARD -->
+
+    <div
+      class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+    >
+
+      <!-- MAP HEADER -->
+
+      <div
+        class="flex flex-col justify-between gap-4 border-b border-slate-200 p-5 md:flex-row md:items-center"
+      >
+
+        <div>
+
+          <h2
+            class="font-bold text-slate-800"
+          >
+            Active Geofence Map
+          </h2>
+
+          <p
+            class="mt-1 text-xs text-slate-500"
+          >
+            Road Code: UP27VR2062 • Total Geofence: 2.300 KM
+          </p>
+
+        </div>
+
+
+        <div
+          class="flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-600"
+        >
+
+          <span
+            class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"
+          ></span>
+
+          LIVE GPS CONNECTED
+
+        </div>
+
+      </div>
+
+
+      <!-- FULL MAP -->
+
+      <div
+        id="liveTrackingMap"
+        class="h-[700px] min-h-[600px] w-full"
+      ></div>
+
+    </div>
+
+
+    <!-- RIGHT PANEL -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+
+      <!-- OFFICER HEADER -->
+
+      <div class="mb-5">
+
+        <h2 class="font-bold text-slate-800">
+          Active Officers
+        </h2>
+
+        <p class="mt-1 text-xs text-slate-500">
+          Click an officer to focus and track live movement.
+        </p>
+
+      </div>
+
+
+      <!-- OFFICERS -->
+
+      <div class="space-y-3">
+
+        @for (
+          officer of officers;
+          track officer.id
+        ) {
+
+          <button
+            type="button"
+            (click)="focusOfficer(officer)"
+            class="w-full rounded-xl border border-slate-200 p-4 text-left transition duration-200 hover:border-orange-300 hover:bg-orange-50"
+          >
+
+            <!-- TOP -->
+
+            <div
+              class="flex items-start justify-between gap-3"
+            >
+
+              <div
+                class="flex items-center gap-3"
+              >
+
+                <!-- ICON -->
+
+                <div
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+                  [class.bg-emerald-100]="officer.insideGeofence"
+                  [class.text-emerald-600]="officer.insideGeofence"
+                  [class.bg-rose-100]="!officer.insideGeofence"
+                  [class.text-rose-600]="!officer.insideGeofence"
+                >
+
+                  <span class="text-lg">
+                    🚶
+                  </span>
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <div>
+
+                  <p
+                    class="font-semibold text-slate-800"
+                  >
+                    {{ officer.name }}
+                  </p>
+
+                  <p
+                    class="mt-0.5 text-xs text-slate-500"
+                  >
+                    {{ officer.role }}
+                    •
+                    {{ officer.lastUpdated }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <i
+                class="fa-solid fa-location-arrow pt-1 text-orange-500"
+              ></i>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div
+              class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3"
+            >
+
+              <span
+                class="rounded-full px-2.5 py-1 text-[11px] font-bold"
+                [class.bg-emerald-50]="officer.insideGeofence"
+                [class.text-emerald-600]="officer.insideGeofence"
+                [class.bg-rose-50]="!officer.insideGeofence"
+                [class.text-rose-600]="!officer.insideGeofence"
+              >
+                {{ officer.status }}
+              </span>
+
+
+              <span
+                class="flex items-center gap-1 text-xs font-medium text-slate-500"
+              >
+
+                <i class="fa-solid fa-person-walking"></i>
+
+                {{ officer.speed }} km/h
+
+              </span>
+
+            </div>
+
+          </button>
+
+        }
+
+      </div>
+
+
+      <!-- ACTIVE WORK -->
+
+      <div
+        class="mt-6 rounded-xl bg-slate-900 p-5 text-white shadow-lg"
+      >
+
+        <div
+          class="flex items-center justify-between"
+        >
+
+          <p
+            class="text-xs font-semibold uppercase tracking-wider text-orange-400"
+          >
+            ACTIVE WORK
+          </p>
+
+          <span
+            class="flex h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400"
+          ></span>
+
+        </div>
+
+
+        <h3
+          class="mt-3 font-bold"
+        >
+          Lucknow Construction Division 1
+        </h3>
+
+
+        <div
+          class="mt-5 space-y-3 text-xs text-slate-300"
+        >
+
+          <div
+            class="flex justify-between gap-4"
+          >
+
+            <span>Road Code</span>
+
+            <strong class="text-white">
+              UP27VR2062
+            </strong>
+
+          </div>
+
+
+          <div
+            class="flex justify-between gap-4"
+          >
+
+            <span>Active Geofence</span>
+
+            <strong class="text-emerald-400">
+              2.300 KM
+            </strong>
+
+          </div>
+
+
+          <div
+            class="flex justify-between gap-4"
+          >
+
+            <span>GPS Status</span>
+
+            <strong class="text-emerald-400">
+              Synchronized
+            </strong>
+
+          </div>
+
+
+          <div
+            class="flex justify-between gap-4"
+          >
+
+            <span>Tracking Mode</span>
+
+            <strong class="text-orange-400">
+              Live Human Movement
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

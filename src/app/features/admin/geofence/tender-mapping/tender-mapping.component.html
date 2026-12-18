@@ -1,0 +1,329 @@
+<!-- ========================================================= -->
+<!-- TENDER MAPPING PAGE -->
+<!-- ========================================================= -->
+
+<div class="min-h-full bg-slate-50 p-4 md:p-6">
+
+
+  <!-- ======================================================= -->
+  <!-- PAGE HEADER -->
+  <!-- ======================================================= -->
+
+  <div
+    class="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between"
+  >
+
+    <!-- LEFT SIDE -->
+
+    <div class="flex items-center gap-4">
+
+      <div
+        class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-2xl text-violet-600"
+      >
+        <i class="fa-solid fa-file-signature"></i>
+      </div>
+
+
+      <div>
+
+        <div class="flex flex-wrap items-center gap-2">
+
+          <h1
+            class="text-xl font-bold tracking-tight text-slate-800 md:text-2xl"
+          >
+            Tender Mapping
+          </h1>
+
+
+          <span
+            class="rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-violet-600"
+          >
+            Work & Tender
+          </span>
+
+        </div>
+
+
+        <p class="mt-1 text-sm text-slate-500">
+
+          Map approved tenders with registered road works
+          and monitor mapping status.
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="flex flex-wrap items-center gap-3">
+
+
+      <!-- TOTAL TENDERS -->
+
+      <div
+        class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2"
+      >
+
+        <p
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-400"
+        >
+          Total Works
+        </p>
+
+        <p
+          class="mt-0.5 text-lg font-bold text-slate-800"
+        >
+          {{ dummyTenderData.length }}
+        </p>
+
+      </div>
+
+
+      <!-- ADD MAPPING BUTTON -->
+
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700 active:scale-[0.98]"
+      >
+
+        <i class="fa-solid fa-link"></i>
+
+        Map Tender
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!-- SUMMARY CARDS -->
+  <!-- ======================================================= -->
+
+  <div
+    class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+  >
+
+
+    <!-- TOTAL WORKS -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600"
+        >
+          <i class="fa-solid fa-file-contract"></i>
+        </div>
+
+      </div>
+
+
+      <p class="mt-4 text-sm font-medium text-slate-500">
+        Total Tender Records
+      </p>
+
+      <h2 class="mt-1 text-3xl font-bold text-slate-800">
+        {{ dummyTenderData.length }}
+      </h2>
+
+    </div>
+
+
+    <!-- MAPPED -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+        >
+          <i class="fa-solid fa-link"></i>
+        </div>
+
+        <span
+          class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-600"
+        >
+          Active
+        </span>
+
+      </div>
+
+
+      <p class="mt-4 text-sm font-medium text-slate-500">
+        Successfully Mapped
+      </p>
+
+      <h2 class="mt-1 text-3xl font-bold text-slate-800">
+        7
+      </h2>
+
+    </div>
+
+
+    <!-- PENDING -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+        >
+          <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <span
+          class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-600"
+        >
+          Pending
+        </span>
+
+      </div>
+
+
+      <p class="mt-4 text-sm font-medium text-slate-500">
+        Mapping Pending
+      </p>
+
+      <h2 class="mt-1 text-3xl font-bold text-slate-800">
+        3
+      </h2>
+
+    </div>
+
+
+    <!-- MAPPING RATE -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600"
+        >
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+
+        <span
+          class="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-600"
+        >
+          Current
+        </span>
+
+      </div>
+
+
+      <p class="mt-4 text-sm font-medium text-slate-500">
+        Mapping Completion
+      </p>
+
+      <h2 class="mt-1 text-3xl font-bold text-slate-800">
+        70%
+      </h2>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!-- TABLE SECTION -->
+  <!-- ======================================================= -->
+
+  <div
+    class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+  >
+
+
+    <!-- TABLE HEADER -->
+
+    <div
+      class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+    >
+
+      <div>
+
+        <h2 class="text-base font-bold text-slate-800">
+          Tender Mapping List
+        </h2>
+
+        <p class="mt-1 text-xs text-slate-500">
+          View all work-wise tender mapping details and current status.
+        </p>
+
+      </div>
+
+
+      <!-- DEMO DATA BADGE -->
+
+      <span
+        class="inline-flex w-fit items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-600"
+      >
+
+        <span
+          class="h-2 w-2 animate-pulse rounded-full bg-sky-500"
+        ></span>
+
+        DEMO DATA
+
+      </span>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- COMMON REUSABLE TABLE -->
+    <!-- ===================================================== -->
+
+    <div class="p-4">
+
+      <app-common-reusable-table
+
+        [columns]="columns"
+
+        [data]="table.tableData()"
+
+        [serverMode]="false"
+
+        [loading]="table.loading()"
+
+        [currentPage]="table.currentPage()"
+
+        [pageSize]="table.pageSize()"
+
+        [totalRecords]="table.totalRecords()"
+
+        (pageChange)="onPageChange($event)"
+
+        (searchChange)="onSearchChange($event)"
+
+        (sortChange)="onSortChange($event)"
+
+        (pageSizeChange)="onPageSizeChanged($event)"
+
+        (exportExcel)="exportExcel()"
+
+        [showExportExcel]="true">
+
+      </app-common-reusable-table>
+
+    </div>
+
+  </div>
+
+</div>

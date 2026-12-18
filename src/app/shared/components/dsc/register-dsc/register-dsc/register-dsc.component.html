@@ -1,0 +1,345 @@
+<div class="mx-auto w-full rounded-xl border border-gray-200 bg-white shadow-lg">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="border-b bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-4">
+
+  <h2 class="flex items-center justify-center gap-2 text-xl font-bold text-white">
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="h-6 w-6 flex-shrink-0"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    stroke-width="2">
+
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+
+  </svg>
+
+  <span>डीएससी प्रमाणपत्र स्थिति</span>
+
+</h2>
+
+    <!-- <p class="mt-1 text-sm text-blue-100">
+
+            Verify & Register Your Digital Signature Certificate
+
+        </p> -->
+
+  </div>
+
+  <div class="grid gap-6 p-6 lg:grid-cols-3">
+
+    <!-- ================= LEFT ================= -->
+
+    <div class="lg:col-span-1">
+
+      <div class="rounded-lg border border-blue-200 bg-blue-50 p-5">
+
+        <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-red-600">
+
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M13 16h-1v-4h-1m1-4h.01M12 22a10 10 0 100-20 10 10 0 000 20z" />
+          </svg>
+
+          आवश्यक निर्देश
+
+        </h3>
+
+        <ul class="space-y-4 text-sm leading-7 text-gray-700">
+
+    <li class="flex items-start gap-2">
+
+        <span class="mt-1 text-green-600">✔</span>
+
+        <span>
+            डिजिटल हस्ताक्षर प्रमाणपत्र (DSC) का उपयोग करने हेतु कृपया पहले
+            <strong>DSC Utility / Driver</strong> को अपने कंप्यूटर / लैपटॉप में
+            डाउनलोड एवं इंस्टॉल करें।
+        </span>
+
+    </li>
+
+    <li class="flex items-start gap-2">
+
+        <span class="mt-1 text-green-600">✔</span>
+
+        <span>
+            नीचे दिए गए <strong>Download DSC Software</strong> बटन पर क्लिक करके
+            ZIP फाइल डाउनलोड करें तथा उसे <strong>Extract</strong> करके
+            इंस्टॉल करें।
+        </span>
+
+    </li>
+
+    <li class="flex items-start gap-2">
+
+        <span class="mt-1 text-green-600">✔</span>
+
+        <span>
+            इंस्टॉलेशन पूर्ण होने के पश्चात अपना
+            <strong>DSC Token</strong> कंप्यूटर में कनेक्ट करें।
+        </span>
+
+    </li>
+
+    <li class="flex items-start gap-2">
+
+        <span class="mt-1 text-green-600">✔</span>
+
+        <span>
+            इसके बाद <strong>"DSC विवरण प्राप्त करें (Get DSC Details)"</strong>
+            बटन पर क्लिक करके अपने डिजिटल हस्ताक्षर प्रमाणपत्र का सत्यापन करें।
+        </span>
+
+    </li>
+
+</ul>
+        <a href="assets/dscFolder/dscfiles.zip" download
+          class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700">
+
+          <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l4-4m-4 4l-4-4m-5 8h18" />
+          </svg>
+
+          DSC सॉफ्टवेयर डाउनलोड करें
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- ================= RIGHT ================= -->
+
+    <div class="flex items-center justify-center lg:col-span-2">
+
+      @if(isLoading()){
+
+      <div class="text-center">
+
+        <div class="mx-auto h-16 w-16 animate-spin rounded-full border-4 border-blue-600 border-t-transparent">
+        </div>
+
+        <h3 class="mt-5 text-xl font-bold text-blue-600">
+
+          Validating DSC...
+
+        </h3>
+
+      </div>
+
+      }
+
+      @else{
+
+      <div class="text-center">
+
+        @if(isValid()){
+
+        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-green-100">
+
+          <i class="fa-solid fa-circle-check text-6xl text-green-600">
+
+          </i>
+
+        </div>
+
+        <h2 class="mt-5 text-3xl font-bold text-green-600">
+
+          DSC Found
+
+        </h2>
+
+        <p class="mt-2 text-gray-500">
+
+          Digital Signature Certificate verified successfully.
+
+        </p>
+
+        }
+
+        @else{
+
+        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-red-100">
+
+          <i class="fa-solid fa-circle-xmark text-6xl text-red-600">
+
+          </i>
+
+        </div>
+
+        <h2 class="mt-5 text-xl font-bold text-red-600">
+
+          DSC Not Found
+
+        </h2>
+
+        <p class="mt-2 text-gray-500">
+
+          Connect your DSC Token and try again.
+
+        </p>
+
+        }
+
+        <button type="button" (click)="validateDSC()" [disabled]="isLoading()"
+          class="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-3 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400">
+
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+
+            <circle cx="8" cy="11" r="2" stroke-width="2" />
+
+            <path d="M12 10h6M12 14h6M6 16h4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+          </svg>
+
+          <span>DSC विवरण प्राप्त करें</span>
+
+        </button>
+
+      </div>
+
+      }
+
+    </div>
+
+  </div>
+
+  <!-- ================= DETAILS ================= -->
+
+  @if(isValid() && dscDetails()){
+
+  <div class="border-t p-6">
+
+    <div class="mb-5">
+
+      <h3 class="flex items-center gap-2 text-xl font-bold text-blue-700">
+
+        <i class="fa-solid fa-id-card"></i>
+
+        Digital Signature Certificate Details
+
+      </h3>
+
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- DSC User Name -->
+      <div>
+        <label class="mb-2 block text-sm font-semibold text-gray-600">
+          DSC User Name
+        </label>
+
+        <div class="rounded-lg border border-gray-300 bg-gray-50 px-4 py-3">
+
+          {{ dscDetails()?.CertificateDetails?.Subject || '-' }}
+
+        </div>
+      </div>
+
+      <!-- Issuer -->
+      <div>
+        <label class="mb-2 block text-sm font-semibold text-gray-600">
+          DSC Issuer
+        </label>
+
+        <div class="break-all rounded-lg border border-gray-300 bg-gray-50 px-4 py-3">
+
+          {{ dscDetails()?.CertificateDetails?.Issuer || '-' }}
+
+        </div>
+      </div>
+
+      <!-- Valid From -->
+      <div>
+        <label class="mb-2 block text-sm font-semibold text-gray-600">
+          Valid From
+        </label>
+
+        <div class="rounded-lg border border-gray-300 bg-gray-50 px-4 py-3">
+
+          {{ dscDetails()?.CertificateDetails?.ValidFrom || '-' }}
+
+        </div>
+      </div>
+
+      <!-- Valid To -->
+      <div>
+        <label class="mb-2 block text-sm font-semibold text-gray-600">
+          Valid To
+        </label>
+
+        <div class="rounded-lg border border-gray-300 bg-gray-50 px-4 py-3">
+
+          {{ dscDetails()?.CertificateDetails?.ValidTo || '-' }}
+
+        </div>
+      </div>
+
+      <!-- Thumbprint -->
+      <div class="lg:col-span-2">
+        <label class="mb-2 block text-sm font-semibold text-gray-600">
+          Thumb Print
+        </label>
+
+        <div class="break-all rounded-lg border border-gray-300 bg-gray-50 px-4 py-3">
+
+          {{ dscDetails()?.CertificateDetails?.Thumbprint || '-' }}
+
+        </div>
+      </div>
+
+      <!-- Serial Number -->
+      <div>
+        <label class="mb-2 block text-sm font-semibold text-gray-600">
+          Serial Number
+        </label>
+
+        <div class="break-all rounded-lg border border-gray-300 bg-gray-50 px-4 py-3">
+
+          {{ dscDetails()?.CertificateDetails?.SerialNumber || '-' }}
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="mt-8 flex justify-end border-t border-gray-200 pt-5">
+
+      <button type="button" (click)="submitDSC()" [disabled]="!isValid()"
+        class="inline-flex items-center rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400">
+
+        <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V7l-4-4z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 3v6h8V3M7 21v-6h10v6" />
+        </svg>
+
+        Submit / Update
+
+      </button>
+
+    </div>
+
+  </div>
+
+  }
+
+</div>

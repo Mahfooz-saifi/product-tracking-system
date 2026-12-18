@@ -1,0 +1,142 @@
+<!-- ================= ADD PATAL FORM ================= -->
+<h1 class="mb-6 text-center text-3xl font-bold text-blue-900">
+ Add Patal
+</h1>
+<form
+  [formGroup]="patalForm"
+  (ngSubmit)="onSubmit()"
+  class="space-y-6 rounded-2xl bg-white p-6 shadow"
+>
+
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+
+  <!-- Patal Name - 6 Columns -->
+  <div class="lg:col-span-6">
+    <label
+      for="patalName"
+      class="mb-2 block font-medium text-gray-700"
+    >
+      Patal Name
+    </label>
+
+    <input
+     
+      type="text"
+      formControlName="patalName"
+      placeholder="Enter Patal Name"
+      autocomplete="off"
+      class="w-full rounded-xl border border-gray-300 p-3
+             outline-none transition
+             focus:border-blue-500
+             focus:ring-2 focus:ring-blue-500/20"
+    />
+
+    <small
+      *ngIf="
+        patalForm.get('patalName')?.touched &&
+        patalForm.get('patalName')?.hasError('required')
+      "
+      class="mt-1 block text-red-500"
+    >
+      Patal Name is required
+    </small>
+
+    <small
+      *ngIf="
+        patalForm.get('patalName')?.touched &&
+        patalForm.get('patalName')?.hasError('maxlength')
+      "
+      class="mt-1 block text-red-500"
+    >
+      Patal Name cannot exceed 200 characters.
+    </small>
+  </div>
+
+
+  <!-- Patal Code - 6 Columns -->
+  <div class="lg:col-span-6">
+    <label
+      for="patalCode"
+      class="mb-2 block font-medium text-gray-700"
+    >
+      Patal Code
+    </label>
+
+    <input
+    
+      type="text"
+      formControlName="patalCode"
+      placeholder="eg - RA or LRA or CRA"
+      autocomplete="off"
+      class="w-full rounded-xl border border-gray-300 p-3
+             outline-none transition
+             focus:border-blue-500
+             focus:ring-2 focus:ring-blue-500/20"
+    />
+
+    <small
+      *ngIf="
+        patalForm.get('patalCode')?.touched &&
+        patalForm.get('patalCode')?.hasError('required')
+      "
+      class="mt-1 block text-red-500"
+    >
+      Patal Code is required
+    </small>
+
+    <small
+      *ngIf="
+        patalForm.get('patalCode')?.touched &&
+        patalForm.get('patalCode')?.hasError('maxlength')
+      "
+      class="mt-1 block text-red-500"
+    >
+      Patal Code cannot exceed 50 characters.
+    </small>
+  </div>
+
+</div>
+
+
+
+
+  <!-- SUBMIT -->
+  <div class="pt-2">
+    <button
+      type="submit"
+      [disabled]="patalForm.invalid || isSubmitting"
+      class="rounded-xl bg-blue-600 px-3 py-2
+             font-medium text-white
+             transition
+             hover:bg-blue-700
+             disabled:cursor-not-allowed
+             disabled:bg-gray-400"
+    >
+      {{ isSubmitting ? 'Adding...' : 'Add Patal' }}
+    </button>
+  </div>
+
+</form>
+
+
+<!-- ================= TABLE ================= -->
+
+<div class="mt-6">
+
+  <app-common-reusable-table
+    [columns]="columns"
+    [data]="table.tableData()"
+    [serverMode]="true"
+    [loading]="table.loading()"
+    [currentPage]="table.currentPage()"
+    [pageSize]="table.pageSize()"
+    [totalRecords]="table.totalRecords()"
+
+    (pageChange)="onPageChange($event)"
+    (searchChange)="onSearchChange($event)"
+    (sortChange)="onSortChange($event)"
+    (pageSizeChange)="onPageSizeChanged($event)"
+  >
+  </app-common-reusable-table>
+
+</div>

@@ -1,0 +1,13 @@
+@keyframes loaderFade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.25;
+  }
+}
+
+.animate-loader {
+  animation: loaderFade 1s linear infinite;
+}

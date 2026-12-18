@@ -1,0 +1,13 @@
+<div
+  class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/10 backdrop-blur-sm"
+>
+  <div class="relative w-[54px] h-[54px]">
+    @for (bar of bars; track $index) {
+    <div
+      class="absolute left-1/2 top-[30%] w-[8%] h-[24%] bg-blue-600 rounded-full opacity-0 animate-loader"
+      [style.transform]="'rotate(' + ($index * 30) + 'deg) translate(0, -130%)'"
+      [style.animationDelay]="(-1.1 + ($index * 0.1)) + 's'"
+    ></div>
+    }
+  </div>
+</div>

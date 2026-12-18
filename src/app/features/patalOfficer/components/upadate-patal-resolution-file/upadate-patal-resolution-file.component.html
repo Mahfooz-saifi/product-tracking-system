@@ -1,0 +1,17 @@
+<h1 class="mb-6 text-center text-3xl font-bold text-blue-900">
+ Upadate Patal Report Status
+</h1>
+
+<app-common-reusable-table
+  [columns]="columns"
+  [data]="table.tableData()"
+  [serverMode]="true"
+  [loading]="table.loading()"
+  [currentPage]="table.currentPage()"
+  [pageSize]="table.pageSize()"
+  [totalRecords]="table.totalRecords()"
+  (pageChange)="onPageChange($event)"
+  (searchChange)="onSearchChange($event)"
+  (sortChange)="onSortChange($event)"
+  (pageSizeChange)="onPageSizeChanged($event)">
+</app-common-reusable-table>

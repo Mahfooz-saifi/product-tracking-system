@@ -1,0 +1,256 @@
+<h1 class="mb-6 text-center text-3xl font-bold text-blue-900">
+  Patal Wise Report Status
+</h1>
+
+
+<!-- ================= PATAL TYPE ================= -->
+<div class="mt-8 border-t border-gray-100 pt-6">
+
+  <div class="relative">
+
+    <label
+      for="patalTypeId"
+      class="mb-2 block text-sm font-semibold text-gray-700"
+    >
+      Patal Type
+    </label>
+
+    <select
+      id="patalTypeId"
+      [(ngModel)]="patalTypeId"
+      (change)="loadComplaintReport()"
+      class="w-full appearance-none rounded-2xl border border-gray-200
+             bg-gray-50 py-3.5 pl-4 pr-12 text-sm font-medium
+             text-gray-700 shadow-sm outline-none transition-all
+             duration-300 hover:border-green-400 hover:bg-white
+             focus:border-green-500 focus:bg-white
+             focus:ring-4 focus:ring-green-100"
+    >
+
+      <option [ngValue]="null">
+        Patal Types
+      </option>
+
+      <option [ngValue]="0">
+        All Patal
+      </option>
+
+      <option
+        *ngFor="let patal of patalTypeName"
+        [ngValue]="patal.Id"
+      >
+        {{ patal.PatalName }}
+      </option>
+
+    </select>
+
+  </div>
+
+</div>
+
+
+<!-- ================= FILE STATUS ================= -->
+<div class="mt-8 border-t border-gray-100 pt-6 pb-6">
+
+  <div class="relative">
+
+    <label
+      for="fileStatusTypeId"
+      class="mb-2 block text-sm font-semibold text-gray-700"
+    >
+      File Status Type
+    </label>
+
+    <select
+      id="fileStatusTypeId"
+      [(ngModel)]="fileStatusTypeId"
+      (change)="loadComplaintReport()"
+      class="w-full appearance-none rounded-2xl border border-gray-200
+             bg-gray-50 py-3.5 pl-4 pr-12 text-sm font-medium
+             text-gray-700 shadow-sm outline-none transition-all
+             duration-300 hover:border-green-400 hover:bg-white
+             focus:border-green-500 focus:bg-white
+             focus:ring-4 focus:ring-green-100"
+    >
+
+      <option [ngValue]="null">
+        File Status Types
+      </option>
+
+      <option [ngValue]="0">
+        All File
+      </option>
+
+      <option
+        *ngFor="let status of fileStatusName"
+        [ngValue]="status.Id"
+      >
+        {{ status.FileStatusName }}
+      </option> 
+
+<!-- 
+
+      <option
+        *ngFor="let status of fileStatusName"
+        [ngValue]="status.Id"
+      >
+        {{ status.Name }}
+      </option>  -->
+    </select>
+
+  </div>
+
+</div>
+<div class="mb-4 flex flex-wrap items-center gap-6 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+
+  <div class="flex items-center gap-2">
+    <span class="h-4 w-4 rounded border border-green-300 bg-green-100"></span>
+    <span class="text-sm font-medium text-gray-700">
+      <strong>Green Header:</strong> E-Office File
+      Highlighted in green to indicate a file recently received from the E-Office System./
+      हरे रंग से प्रदर्शित फ़ाइल E-Office System से प्राप्त हुई फ़ाइल को दर्शाती है।
+    </span>
+  </div>
+
+  <!-- <div class="flex items-center gap-2">
+    <span class="h-4 w-4 rounded border border-gray-300 bg-white"></span>
+    <span class="text-sm font-medium text-gray-700">
+      <strong>White Row:</strong> Existing / Previously Imported File
+    </span>
+  </div> -->
+
+</div>
+
+
+<!-- <div class="mb-4 flex justify-start mx-2 mt-2">
+
+  <button
+    type="button"
+    (click)="deleteSelected()"
+    [disabled]="selectedRows.length === 0"
+    class="inline-flex items-center gap-1 rounded-md bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700 disabled:bg-gray-300"
+  >
+    Delete Selected ({{ selectedRows.length }})
+  </button>
+
+</div> -->
+
+
+
+
+<app-common-reusable-table
+  #commonTable
+  [columns]="columns"
+  [data]="table.tableData()"
+  [serverMode]="true"
+  [loading]="table.loading()"
+  [currentPage]="table.currentPage()"
+  [pageSize]="table.pageSize()"
+  [totalRecords]="table.totalRecords()"
+  (pageChange)="onPageChange($event)"
+  (searchChange)="onSearchChange($event)"
+  (sortChange)="onSortChange($event)"
+  (pageSizeChange)="onPageSizeChanged($event)"
+  (viewDetailsClick)="onViewDetailsClick($event)"
+  (exportExcel)="exportExcel()"
+   [showExportExcel]="true"
+  >
+</app-common-reusable-table>
+
+
+<!-- modal code -->
+<!-- <app-common-modal
+  [isOpen]="showDocumentModal"
+  title="Document Preview"
+  size="sm"
+  [showCloseButton]="true"
+  [closeOnBackdrop]="true"
+  (closed)="closeDocumentModal()"
+>
+
+  <div *ngIf="selectedRow">
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+      <div>
+        <p class="text-sm text-slate-500">
+          Application ID
+        </p>
+
+        <p class="font-semibold text-slate-800">
+          {{ selectedRow.applicationId }}
+        </p>
+      </div>
+
+      <div>
+        <p class="text-sm text-slate-500">
+          File No
+        </p>
+
+        <p class="font-semibold text-slate-800">
+          {{ selectedRow.fileNo }}
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</app-common-modal> -->
+
+<app-common-modal
+  [isOpen]="showDocumentModal"
+  title="Patal Resolution File History"
+  size="xl"
+  [showCloseButton]="true"
+  [closeOnBackdrop]="true"
+  (closed)="closeDocumentModal()"
+>
+
+  <!-- ================= MODAL HEADER INFO ================= -->
+
+  <div
+    class="mb-4 rounded-xl
+           border border-slate-200
+           bg-slate-50
+           p-4"
+  >
+
+    <p class="text-sm text-slate-500">
+      Application ID
+    </p>
+
+    <p class="font-semibold text-slate-800">
+      {{ selectedRow?.applicationId || '-' }}
+    </p>
+
+  </div>
+
+
+  <!-- ================= REUSABLE TABLE ================= -->
+
+  <app-common-reusable-table
+    [columns]="resolutionLogColumns"
+
+    [data]="resolutionFileLog"
+
+    [serverMode]="false"
+
+    [loading]="resolutionLogLoading"
+
+    [showCheckbox]="false"
+
+  >
+  </app-common-reusable-table>
+
+
+  <!-- ================= NO DATA ================= -->
+
+  <div
+    *ngIf="!resolutionLogLoading && resolutionFileLog.length === 0"
+    class="py-10 text-center text-slate-500"
+  >
+    No resolution file log found.
+  </div>
+
+</app-common-modal>

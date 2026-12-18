@@ -1,0 +1,312 @@
+<form
+  [formGroup]="applicantForm"
+  (ngSubmit)="submit()"
+  class="w-full">
+
+  <div
+    class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6">
+
+    <!-- ===================================================== -->
+    <!-- HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="flex items-center justify-between mb-6">
+
+      <div>
+
+        <h2 class="text-2xl font-bold text-gray-800">
+          CSV Bulk Upload
+        </h2>
+
+        <p class="text-gray-500 mt-1">
+          Upload Applicant CSV File
+        </p>
+
+      </div>
+
+      <div
+        class="h-16 w-16 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl">
+
+        📄
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- CSV FILE UPLOAD -->
+    <!-- ===================================================== -->
+
+    <label
+      class="group relative flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-blue-300 bg-gradient-to-br from-blue-50 to-indigo-50 p-10 transition-all duration-300 hover:border-blue-500 hover:from-blue-100 hover:to-indigo-100">
+
+      <!-- Upload Icon -->
+
+      <div
+        class="mb-5 flex h-24 w-24 items-center justify-center rounded-3xl bg-white shadow-lg text-5xl transition-transform duration-300 group-hover:scale-105">
+
+        📁
+
+      </div>
+
+
+      <!-- Title -->
+
+      <h3
+        class="text-xl font-bold text-gray-800">
+
+         Select CSV / Excel File
+
+      </h3>
+
+
+      <!-- Description -->
+
+      <p
+        class="text-gray-500 mt-2 text-sm">
+
+        Supported formats: CSV, XLS, XLSX
+
+      </p>
+
+
+      <!-- File Input -->
+
+      <input
+        type="file"
+         accept=".csv,.xls,.xlsx"
+        class="hidden"
+        (change)="onFileUpload($event)" />
+
+    </label>
+
+
+    <!-- ===================================================== -->
+    <!-- UPLOADING STATE -->
+    <!-- ===================================================== -->
+
+    <div
+      *ngIf="isUploading"
+      class="mt-6 rounded-2xl border border-yellow-200 bg-yellow-50 p-5 text-center">
+
+      <div
+        class="animate-spin text-4xl">
+
+        ⏳
+
+      </div>
+
+      <p
+        class="font-semibold mt-3 text-yellow-800">
+
+        Uploading CSV...
+
+      </p>
+
+      <p
+        class="text-sm text-yellow-600 mt-1">
+
+        Please wait while the file is being processed.
+
+      </p>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- UPLOAD COMPLETED -->
+    <!-- ===================================================== -->
+
+    <div
+      *ngIf="uploadCompleted"
+      class="mt-6 rounded-2xl border border-green-200 bg-green-50 p-5">
+
+      <div
+        class="flex items-center gap-4">
+
+        <div
+          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-3xl">
+
+          ✅
+
+        </div>
+
+        <div
+          class="min-w-0">
+
+          <h3
+            class="font-bold text-gray-800 truncate">
+
+            {{ csvFileName }}
+
+          </h3>
+
+          <p
+            class="text-sm text-green-700 mt-1">
+
+            CSV Loaded Successfully
+
+          </p>
+
+          <p
+            class="text-xs text-gray-500 mt-1">
+
+            {{ csvRows.length }} records found
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- FORM SECTION -->
+    <!-- ===================================================== -->
+
+    <div
+      class="mt-8 border-t border-gray-100 pt-6">
+
+
+      <!-- ================================================= -->
+      <!-- PATAl TYPE -->
+      <!-- ================================================= -->
+
+
+<div class="relative">
+
+  <label
+    for="patalTypeId"
+    class="mb-2 block text-sm font-semibold text-gray-700">
+
+    Patal Type
+    <span class="text-red-500">*</span>
+
+  </label>
+
+  <select 
+    formControlName="patalTypeId"
+    class="w-full appearance-none rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pl-4 pr-12 text-sm font-medium text-gray-700 shadow-sm outline-none transition-all duration-300 hover:border-green-400 hover:bg-white focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
+
+    <!-- DEFAULT -->
+    <option
+      value=""
+      disabled
+      selected>
+
+      Choose Patal Type
+
+    </option>
+
+    <!-- PATAL TYPES -->
+    <option
+      *ngFor="let patal of patalTypeName"
+      [value]="patal.Id">
+
+      {{ patal.PatalName }}
+
+    </option>
+
+  </select>
+
+  <!-- Arrow -->
+  <div
+    class="pointer-events-none absolute right-4 top-10 flex items-center text-gray-400">
+
+    <svg
+      class="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24">
+
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M19 9l-7 7-7-7">
+      </path>
+
+    </svg>
+
+  </div>
+
+  <!-- Validation -->
+  <p
+    *ngIf="
+      applicantForm.get('patalTypeId')?.touched &&
+      applicantForm.get('patalTypeId')?.hasError('required')
+    "
+    class="mt-1 text-xs text-red-500">
+
+    Please choose Patal Type.
+
+  </p>
+
+</div>
+
+
+    </div>
+
+
+    
+
+    <!-- ===================================================== -->
+    <!-- ACTION BUTTON -->
+    <!-- ===================================================== -->
+
+    <div
+      class="mt-8 flex items-center justify-end gap-3">
+
+
+      <!-- Cancel / Reset -->
+
+      <button
+        type="button"
+        (click)="applicantForm.reset({ patalTypeId: '' })"
+        class="rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-600 transition-all duration-300 hover:bg-gray-50 hover:border-gray-300">
+
+        Reset
+
+      </button>
+
+
+      <!-- Upload & Save -->
+
+      <button
+        type="submit"
+        [disabled]="isUploading || !csvRows.length"
+        class="rounded-xl bg-blue-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50">
+
+        <span
+          *ngIf="!isUploading">
+
+          Upload & Save
+
+        </span>
+
+        <span
+          *ngIf="isUploading"
+          class="flex items-center gap-2">
+
+          <span
+            class="animate-spin">
+
+            ⏳
+
+          </span>
+
+          Processing...
+
+        </span>
+
+      </button>
+
+    </div>
+
+
+  </div>
+
+</form>

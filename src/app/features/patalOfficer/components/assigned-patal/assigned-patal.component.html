@@ -1,0 +1,72 @@
+<h1 class="mb-6 text-center text-3xl font-bold text-blue-900">
+ Assigned Patal  Report
+</h1>
+
+<!-- ================= FILE STATUS ================= -->
+<div class="mt-8 border-t border-gray-100 pt-6 pb-6">
+
+  <div class="relative">
+
+    <label
+      for="fileStatusTypeId"
+      class="mb-2 block text-sm font-semibold text-gray-700"
+    >
+      File Status Type
+    </label>
+
+    <select
+      id="fileStatusTypeId"
+      [(ngModel)]="fileStatusTypeId"
+      (change)="loadComplaintReport()"
+      class="w-full appearance-none rounded-2xl border border-gray-200
+             bg-gray-50 py-3.5 pl-4 pr-12 text-sm font-medium
+             text-gray-700 shadow-sm outline-none transition-all
+             duration-300 hover:border-green-400 hover:bg-white
+             focus:border-green-500 focus:bg-white
+             focus:ring-4 focus:ring-green-100"
+    >
+
+      <option [ngValue]="null">
+        File Status Types
+      </option>
+
+      <option [ngValue]="0">
+        All File
+      </option>
+
+      <option
+        *ngFor="let status of fileStatusName"
+        [ngValue]="status.Id"
+      >
+        {{ status.FileStatusName }}
+      </option> 
+
+<!-- 
+
+      <option
+        *ngFor="let status of fileStatusName"
+        [ngValue]="status.Id"
+      >
+        {{ status.Name }}
+      </option>  -->
+    </select>
+
+  </div>
+
+</div>
+
+<app-common-reusable-table
+  [columns]="columns"
+  [data]="table.tableData()"
+  [serverMode]="true"
+  [loading]="table.loading()"
+  [currentPage]="table.currentPage()"
+  [pageSize]="table.pageSize()"
+  [totalRecords]="table.totalRecords()"
+  (pageChange)="onPageChange($event)"
+  (searchChange)="onSearchChange($event)"
+  (sortChange)="onSortChange($event)"
+  (pageSizeChange)="onPageSizeChanged($event)"
+  (exportExcel)="exportExcel()"
+   [showExportExcel]="true">
+</app-common-reusable-table>

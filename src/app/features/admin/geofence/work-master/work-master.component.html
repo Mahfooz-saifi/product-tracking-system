@@ -1,0 +1,364 @@
+<!-- ========================================================= -->
+<!-- WORK MASTER PAGE -->
+<!-- ========================================================= -->
+
+<div class="min-h-full bg-slate-50 p-4 md:p-6">
+
+
+  <!-- ======================================================= -->
+  <!-- PAGE HEADER -->
+  <!-- ======================================================= -->
+
+  <div
+    class="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between"
+  >
+
+    <!-- LEFT -->
+
+    <div class="flex items-center gap-4">
+
+      <div
+        class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-2xl text-indigo-600"
+      >
+        <i class="fa-solid fa-road"></i>
+      </div>
+
+
+      <div>
+
+        <div class="flex flex-wrap items-center gap-2">
+
+          <h1
+            class="text-xl font-bold tracking-tight text-slate-800 md:text-2xl"
+          >
+            Work Master
+          </h1>
+
+
+          <span
+            class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-indigo-600"
+          >
+            Master Data
+          </span>
+
+        </div>
+
+
+        <p
+          class="mt-1 text-sm text-slate-500"
+        >
+          Manage and monitor all road work records and geofence mapping status.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT -->
+
+    <div
+      class="flex flex-wrap items-center gap-3"
+    >
+
+      <!-- TOTAL RECORDS -->
+
+      <div
+        class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2"
+      >
+
+        <p
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-400"
+        >
+          Total Works
+        </p>
+
+        <p
+          class="mt-0.5 text-lg font-bold text-slate-800"
+        >
+          {{ table.totalRecords() }}
+        </p>
+
+      </div>
+
+
+      <!-- ADD BUTTON -->
+
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.98]"
+      >
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add New Work
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!-- SUMMARY CARDS -->
+  <!-- ======================================================= -->
+
+  <div
+    class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+  >
+
+
+    <!-- TOTAL WORKS -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+        >
+          <i class="fa-solid fa-road"></i>
+        </div>
+
+        <span
+          class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500"
+        >
+          All
+        </span>
+
+      </div>
+
+
+      <p
+        class="mt-4 text-sm font-medium text-slate-500"
+      >
+        Total Works
+      </p>
+
+
+      <h2
+        class="mt-1 text-3xl font-bold text-slate-800"
+      >
+        {{ dummyWorkMasterData.length }}
+      </h2>
+
+    </div>
+
+
+    <!-- IN PROGRESS -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+        >
+          <i class="fa-solid fa-person-digging"></i>
+        </div>
+
+
+        <span
+          class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600"
+        >
+          Active
+        </span>
+
+      </div>
+
+
+      <p
+        class="mt-4 text-sm font-medium text-slate-500"
+      >
+        In Progress
+      </p>
+
+
+      <h2
+        class="mt-1 text-3xl font-bold text-slate-800"
+      >
+        6
+      </h2>
+
+    </div>
+
+
+    <!-- COMPLETED -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+        >
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+
+        <span
+          class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-600"
+        >
+          Done
+        </span>
+
+      </div>
+
+
+      <p
+        class="mt-4 text-sm font-medium text-slate-500"
+      >
+        Completed Works
+      </p>
+
+
+      <h2
+        class="mt-1 text-3xl font-bold text-slate-800"
+      >
+        1
+      </h2>
+
+    </div>
+
+
+    <!-- GEOFENCE PENDING -->
+
+    <div
+      class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+
+      <div class="flex items-center justify-between">
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+        >
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+
+
+        <span
+          class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-600"
+        >
+          Action Required
+        </span>
+
+      </div>
+
+
+      <p
+        class="mt-4 text-sm font-medium text-slate-500"
+      >
+        Geofence Pending
+      </p>
+
+
+      <h2
+        class="mt-1 text-3xl font-bold text-slate-800"
+      >
+        3
+      </h2>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!-- TABLE SECTION -->
+  <!-- ======================================================= -->
+
+  <div
+    class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+  >
+
+
+    <!-- TABLE TITLE -->
+
+    <div
+      class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+    >
+
+      <div>
+
+        <h2
+          class="text-base font-bold text-slate-800"
+        >
+          Work List
+        </h2>
+
+
+        <p
+          class="mt-1 text-xs text-slate-500"
+        >
+          View all registered works with current execution and geofence status.
+        </p>
+
+      </div>
+
+
+      <!-- DUMMY DATA BADGE -->
+
+      <span
+        class="inline-flex w-fit items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-600"
+      >
+
+        <span
+          class="h-2 w-2 animate-pulse rounded-full bg-sky-500"
+        ></span>
+
+        DEMO DATA
+
+      </span>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- COMMON REUSABLE TABLE -->
+    <!-- ===================================================== -->
+
+    <div class="p-4">
+
+      <app-common-reusable-table
+
+        [columns]="columns"
+
+        [data]="table.tableData()"
+
+        [serverMode]="false"
+
+        [loading]="table.loading()"
+
+        [currentPage]="table.currentPage()"
+
+        [pageSize]="table.pageSize()"
+
+        [totalRecords]="table.totalRecords()"
+
+        (pageChange)="onPageChange($event)"
+
+        (searchChange)="onSearchChange($event)"
+
+        (sortChange)="onSortChange($event)"
+
+        (pageSizeChange)="onPageSizeChanged($event)"
+
+        (exportExcel)="exportExcel()"
+
+        [showExportExcel]="true">
+
+      </app-common-reusable-table>
+
+    </div>
+
+  </div>
+
+
+</div>

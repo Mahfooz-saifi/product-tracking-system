@@ -1,0 +1,88 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+
+  <div
+    class="flex max-h-[80vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+
+    <!-- HEADER -->
+
+    <div
+      class="flex items-center justify-between border-b border-slate-200 bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-4">
+
+      <div>
+
+        <h2 class="text-xl font-bold text-white">
+          AI Complaint Analysis Comparison
+        </h2>
+
+        <p class="mt-1 text-sm text-violet-100">
+          Compare Initial AI Assessment with Department Action Analysis
+        </p>
+
+      </div>
+
+      <button
+        (click)="onClose()"
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30">
+
+        ✕
+
+      </button>
+
+    </div>
+
+    <!-- BODY -->
+
+    <div class="flex-1 overflow-y-auto p-6">
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+        <!-- AI RESPONSE -->
+
+        @if(aiResponse.trim()) {
+
+          <app-ai-complaints-card
+            cardType="aiResponse"
+            [value]="aiResponse"
+            [isModalView]="true">
+          </app-ai-complaints-card>
+
+        } @else {
+
+          <div
+            class="flex min-h-[250px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-slate-500">
+
+            No Data Found
+
+          </div>
+
+        }
+
+        <!-- DEPARTMENT RESPONSE -->
+
+        @if(departmentActionRequest.trim()) {
+
+          <app-ai-complaints-card
+            cardType="departmentActionRequest"
+            [value]="departmentActionRequest"
+            [isModalView]="true">
+          </app-ai-complaints-card>
+
+        } @else {
+
+          <div
+            class="flex min-h-[250px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-slate-500">
+
+            No Data Found
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

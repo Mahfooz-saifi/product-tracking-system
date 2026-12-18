@@ -1,0 +1,231 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+
+/* =========================================================
+   MAP
+   ========================================================= */
+
+#liveTrackingMap {
+  width: 100%;
+  height: 100%;
+  min-height: 650px;
+}
+
+
+/* =========================================================
+   CUSTOM LEAFLET MARKER
+   ========================================================= */
+
+:host ::ng-deep .custom-live-marker {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+
+/* =========================================================
+   HUMAN MARKER
+   ========================================================= */
+
+:host ::ng-deep .human-marker {
+  position: relative;
+
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   HUMAN ICON
+   ========================================================= */
+
+:host ::ng-deep .human-icon {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9999px;
+
+  background: #ffffff;
+
+  border: 3px solid #10b981;
+
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.25);
+
+  z-index: 3;
+}
+
+
+:host ::ng-deep .human-icon svg {
+  width: 28px !important;
+  height: 28px !important;
+
+  display: block;
+}
+
+
+/* =========================================================
+   INSIDE
+   ========================================================= */
+
+:host ::ng-deep .human-marker.inside .human-icon {
+  border-color: #10b981;
+}
+
+
+/* =========================================================
+   OUTSIDE
+   ========================================================= */
+
+:host ::ng-deep .human-marker.outside .human-icon {
+  border-color: #f43f5e;
+}
+
+
+/* =========================================================
+   MARKER PULSE
+   ========================================================= */
+
+:host ::ng-deep .marker-pulse {
+  position: absolute;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 9999px;
+
+  border: 2px solid #10b981;
+
+  animation: markerPulse 2s ease-out infinite;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+
+:host ::ng-deep .human-marker.outside .marker-pulse {
+  border-color: #f43f5e;
+}
+
+
+@keyframes markerPulse {
+
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+
+}
+
+
+/* =========================================================
+   ROLE LABEL
+   ========================================================= */
+
+:host ::ng-deep .human-label {
+  position: absolute;
+
+  left: 50%;
+  bottom: -5px;
+
+  transform: translateX(-50%);
+
+  padding: 3px 8px;
+
+  border-radius: 9999px;
+
+  background: #0f172a;
+
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: 0.5px;
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.3);
+
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   LEAFLET POPUP
+   ========================================================= */
+
+:host ::ng-deep .leaflet-popup-content-wrapper {
+  border-radius: 16px;
+}
+
+
+:host ::ng-deep .leaflet-popup-content {
+  margin: 14px 16px;
+}
+
+
+:host ::ng-deep .leaflet-popup-tip {
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   LEAFLET ZOOM CONTROL
+   ========================================================= */
+
+:host ::ng-deep .leaflet-control-zoom {
+  border: none !important;
+
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.15) !important;
+}
+
+
+:host ::ng-deep .leaflet-control-zoom a {
+  border: none !important;
+
+  color: #334155 !important;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  #liveTrackingMap {
+    min-height: 500px;
+  }
+
+}

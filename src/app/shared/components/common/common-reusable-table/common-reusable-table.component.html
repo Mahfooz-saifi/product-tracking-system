@@ -1,0 +1,621 @@
+<div class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+
+  <!-- TABLE HEADER -->
+
+  <div class="flex flex-col gap-4 border-b border-gray-200 p-4 md:flex-row md:items-center md:justify-between">
+
+    <!-- SEARCH -->
+    <div *ngIf="showSearch" class="flex flex-col gap-4 md:flex-row md:items-center">
+
+      <input type="text" [(ngModel)]="searchText" (input)="applyFilter()" placeholder="Search..."
+        class="w-full rounded-xl border border-gray-300 px-4 py-2 text-sm outline-none focus:border-blue-500 md:w-80" />
+
+    </div>
+
+    
+  <!-- PAGE SIZE -->
+<div
+  *ngIf="pageSizeOption"
+  class="flex items-center gap-2">
+
+  <span class="text-sm text-gray-600">
+    Show
+  </span>
+
+  <select
+    [(ngModel)]="pageSize"
+    (change)="onPageSizeChanged()"
+    class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+
+    <option
+      *ngFor="let size of pageSizeOptions"
+      [value]="size">
+
+      {{ size }}
+
+    </option>
+
+  </select>
+
+  <span class="text-sm text-gray-600">
+    Entries
+  </span>
+
+</div>
+
+  
+
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- TABLE -->
+  <!-- ===================================================== -->
+
+  <!-- expoert to excel -->
+  <div class="flex justify-end items-center  mt-3 mr-4">
+
+    <button *ngIf="showExportExcel" type="button" (click)="exportExcel.emit()"
+      class="rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700 transition">
+      Export Excel
+    </button>
+
+  </div>
+
+
+  <div class="max-h-[600px] overflow-auto">
+    <!-- <div class="mb-4 flex justify-start mx-2 mt-2">
+
+      <button *ngIf="showCheckbox" type="button" (click)="deleteSelected()" [disabled]="selectedRows.length == 0"
+        class="inline-flex items-center gap-1 rounded-md bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700 disabled:bg-gray-300">
+
+        Delete Selected ({{ selectedRows.length }})
+
+      </button>
+
+    </div> -->
+    <table class="min-w-full table-fixed border-separate border-spacing-0">
+
+      <!-- ================= HEADER ================= -->
+
+    <thead class="sticky top-0 z-20 bg-gray-50 shadow-sm">
+
+  <tr>
+
+    <!-- DYNAMIC COLUMNS -->
+
+    <th
+      *ngFor="let col of columns"
+      (click)="col.type !== 'checkbox' && sort(col.key)"
+      [style.width]="col.width"
+      [style.minWidth]="col.width"
+      [ngClass]="col.headerClass || 'bg-gray-50 text-gray-700'"
+      class="sticky top-0 z-20 border-b border-gray-200 px-6 py-4 text-left text-sm font-semibold"
+    >
+
+      <!-- CHECKBOX COLUMN -->
+
+      <ng-container *ngIf="col.type === 'checkbox'">
+
+        <input
+          type="checkbox"
+          [checked]="areAllRowsSelected()"
+          [indeterminate]="isSomeRowsSelected()"
+          (click)="$event.stopPropagation()"
+          (change)="toggleAllRows($event)"
+        />
+
+      </ng-container>
+
+
+      <!-- ALL OTHER COLUMNS -->
+
+      <ng-container *ngIf="col.type !== 'checkbox'">
+
+        {{ col.title }}
+
+      </ng-container>
+
+    </th>
+
+
+    <!-- ACTION -->
+
+    <!--
+    <th
+      *ngIf="showDownload"
+      class="sticky top-0 z-20 border-b border-gray-200 bg-gray-50 px-6 py-4 text-center whitespace-nowrap"
+      style="width: 140px; min-width: 140px;"
+    >
+      Action
+    </th>
+    -->
+
+  </tr>
+
+</thead>
+
+      <!-- ================= BODY ================= -->
+
+      <tbody class="bg-white">
+
+        <!-- LOADING -->
+
+        <ng-container *ngIf="loading">
+
+          <tr *ngFor="let item of [1,2,3,4,5]" class="border-b border-gray-200">
+
+            <!-- CHECKBOX -->
+
+            <td *ngIf="showCheckbox" class="border-b border-gray-200 px-6 py-4">
+
+              <div class="h-4 w-4 animate-pulse rounded bg-gray-200">
+
+              </div>
+
+            </td>
+
+
+            <!-- <td *ngIf="showCheckbox" class="border-b border-gray-200 px-6 py-4">
+
+  <input
+    type="checkbox"
+    [checked]="isSelected(row)"
+    [disabled]="!!row.patalResolutionDocumentPath"
+    (change)="toggleRowSelection(row, $event)" />
+
+</td> -->
+
+
+
+            <!-- SKELETON -->
+
+            <!-- <td *ngFor="let col of columns" [style.width]="col.width || '220px'" [style.minWidth]="col.width || '220px'"
+              [style.maxWidth]="col.width || '220px'" class="border-b border-gray-200 px-6 py-4">
+
+              <div class="h-4 w-full animate-pulse rounded bg-gray-200">
+
+              </div>
+
+            </td> -->
+
+
+            <td *ngFor="let col of columns" [style.width]="col.width" [style.minWidth]="col.width"
+              [ngClass]="col.cellClass" class="border-b border-gray-200 px-6 py-4 text-sm">
+
+              <!-- ACTION -->
+
+            <td *ngIf="showDownload" class="border-b border-gray-200 px-6 py-4 text-center"
+              style="width: 140px; min-width: 140px;">
+
+              <div class="mx-auto h-8 w-20 animate-pulse rounded bg-gray-200">
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </ng-container>
+
+        <!-- DATA -->
+
+  <tr *ngFor="let row of (serverMode ? data : paginatedData); let rowIndex = index"
+    class="border-b border-gray-200 transition-all duration-200" [ngClass]="getRowClassFromColumns(row)">
+          <!-- <td *ngIf="showCheckbox" class="border-b border-gray-200 px-6 py-4">
+
+            <input type="checkbox" [checked]="isSelected(row)" [disabled]="isCheckboxDisabled(row)"
+              (change)="toggleRowSelection(row, $event)" />
+
+          </td> -->
+
+          <!-- DATA COLUMNS -->
+
+          <td *ngFor="let col of columns" [style.width]="col.width" [style.minWidth]="col.width"
+            class="border-b border-gray-200 px-6 py-4 text-sm text-gray-700">
+
+            <div class="break-words whitespace-normal leading-6">
+
+              @switch(col.type){
+
+
+
+
+
+                @case ('checkbox') {
+
+  <div class="flex items-center justify-center">
+
+    <input
+      type="checkbox"
+      [checked]="isSelected(row)"
+      [disabled]="
+        col.checkbox?.disabledFn
+          ? col.checkbox.disabledFn(row)
+          : false
+      "
+      (change)="toggleRowSelection(row, $event)"
+    />
+
+  </div>
+
+}
+
+              @case('serialNo'){
+
+              {{
+              ((currentPage - 1) * pageSize) + rowIndex + 1
+              }}
+
+              }
+
+              @case('html'){
+
+              <span [innerHTML]="row[col.key]"></span>
+
+              }
+
+              @case('image'){
+
+              <img [src]="col.image?.imagePath" [alt]="col.image?.alt || 'image'"
+                [class]="col.image?.class || 'h-12 w-12 rounded object-cover border'" />
+
+              }
+              @case('template'){
+
+              <ng-container *ngTemplateOutlet="
+                      col.template;
+                      context: {
+                        $implicit: row,
+                        row: row,
+                        value: row[col.key]
+                      }
+                    ">
+              </ng-container>
+
+              }
+
+
+
+              @case('downloadPath') {
+
+              <!-- <td class="border-b border-gray-200 px-6 py-4 text-center"> -->
+
+              <ng-container *ngIf="row[col.key]; else noFile">
+
+                <a [href]="col.download?.baseUrl + row[col.key]" target="_blank">
+
+                  <!-- <button type="button"
+                    class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+
+                    Download Dept Action
+
+                  </button> -->
+
+                  <button type="button" [ngClass]="col.download?.buttonClass ||
+  'rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700'">
+
+                    {{ col.download?.buttonText || 'Download' }}
+
+                  </button>
+
+                </a>
+
+              </ng-container>
+
+              <ng-template #noFile>
+
+                <span class="rounded-md bg-gray-100 px-3 py-2 text-sm text-gray-500">
+
+                  No File
+
+                </span>
+
+              </ng-template>
+
+              <!-- </td> -->
+
+              }
+
+              <!-- for delete  case-->
+
+
+              <!-- @case('delete') {
+
+<button
+  type="button"
+  (click)="onDelete(row)"
+  [ngClass]="col.download?.buttonClass ||
+    'rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700'">
+
+  {{ col.download?.buttonText || 'Delete' }}
+
+</button>
+
+} -->
+
+
+              <!-- view Details redirect QString -->
+
+              <!-- @case ('viewDetails') {
+
+              <button type="button" [disabled]="row.isPatalUploadedDoc === 'Yes'"
+                class="rounded-md px-3 py-1.5 text-xs font-semibold transition-all" [ngClass]="{
+      'bg-green-600 text-white hover:bg-green-700':
+        row.isPatalUploadedDoc !== 'Yes',
+
+      'cursor-not-allowed bg-gray-300 text-gray-500':
+        row.isPatalUploadedDoc === 'Yes'
+    }" (click)="navigateToDetails(row, col)">
+
+                Action
+
+              </button>
+
+              } -->
+              
+@case ('viewDetails') {
+
+  <button
+    type="button"
+
+    [disabled]="
+      col.viewDetails?.disabledFn
+        ? col.viewDetails.disabledFn(row)
+        : false
+    "
+
+    class="rounded-md px-3 py-1.5 text-xs font-semibold transition-all"
+
+    [ngClass]="{
+      'bg-green-600 text-white hover:bg-green-700':
+        !(col.viewDetails?.disabledFn?.(row) ?? false),
+
+      'cursor-not-allowed bg-gray-300 text-gray-500':
+        (col.viewDetails?.disabledFn?.(row) ?? false)
+    }"
+
+    (click)="navigateToDetails(row, col)"
+  >
+    {{ col.viewDetails?.buttonText || 'Action' }}
+  </button>
+
+}
+
+
+
+
+              <!-- for badge table use  -->
+
+
+            @case ('badge') {
+
+<span
+  class="inline-flex items-center gap-2 rounded-md px-2 py-1 text-xs font-medium"
+  [ngClass]="
+    col.badge?.classFn
+      ? col.badge.classFn(row)
+      : col.badge?.showNewFn?.(row)
+        ? 'bg-green-100 text-green-700 font-semibold dark:bg-green-900/30 dark:text-green-300'
+        : col.badge?.class || 'text-gray-900 dark:text-white'
+  ">
+
+  {{ row[col.key] }}
+
+  @if (col.badge?.showNewFn?.(row)) {
+
+    <span
+      class="rounded bg-green-600 px-2 py-0.5 text-[10px] font-bold text-white animate-pulse">
+
+      NEW
+
+    </span>
+
+  }
+
+</span>
+
+}
+
+              @case ('statusIcon') {
+
+              @if (row.isPatalUploadedDoc == 1) {
+
+              <div class="flex justify-center">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-lg bg-green-100 text-lg font-black text-green-700">
+                  ✓
+                </span>
+              </div>
+
+              } @else {
+
+              <div class="flex justify-center">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-100 text-lg font-black text-red-700">
+                  ✕
+                </span>
+              </div>
+
+              }
+
+              }
+
+              <!-- ai response card -->
+
+
+
+              @case('aiResponse') {
+
+              @if(row[col.key]) {
+
+              <app-ai-complaints-card cardType="aiResponse" [value]="row[col.key]" [complaintId]="row.complaintId"
+                (viewDetails)="openAnalysisModal(row)">
+              </app-ai-complaints-card>
+
+              } @else {
+
+              <div
+                class="flex min-h-[180px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-sm text-slate-500">
+
+                No AI Response Available
+
+              </div>
+
+              }
+
+              }
+
+
+
+
+              @case('departmentActionRequest') {
+
+              @if(row[col.key]) {
+
+              <app-ai-complaints-card cardType="departmentActionRequest" [value]="row[col.key]"
+                [complaintId]="row.complaintId" (viewDetails)="openAnalysisModal(row)">
+              </app-ai-complaints-card>
+
+              } @else {
+
+              <div
+                class="flex min-h-[180px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-sm text-slate-500">
+
+                No Action Analysis Available
+
+              </div>
+
+              }
+
+              }
+
+
+
+
+              @default {
+
+              {{
+              row[col.key]?.length >
+              (col.wrapAfter ?? 17)
+
+              ? (row[col.key] | slice:0:(col.wrapAfter ?? 17))
+              + ' '
+              + (row[col.key] | slice:(col.wrapAfter ?? 17))
+
+              : row[col.key]
+              }}
+
+              }
+
+              }
+
+            </div>
+
+          </td>
+
+          <!-- DOWNLOAD -->
+
+          <!-- <td *ngIf="showDownload" class="border-b border-gray-200 px-6 py-4 text-center"
+            style="width: 140px; min-width: 140px;">
+
+            <button type="button" (click)="onDownload(row)"
+              class="rounded-lg bg-blue-600 px-3 py-2 text-xs font-medium text-white hover:bg-blue-700">
+
+              Download
+
+            </button>
+
+          </td> -->
+
+        </tr>
+
+        <!-- NO DATA -->
+
+        <tr *ngIf="!loading && (serverMode ? data.length === 0 : filteredData.length === 0)">
+
+          <td [attr.colspan]="columns.length + (showCheckbox ? 1 : 0) + (showDownload ? 1 : 0)"
+            class="py-10 text-center text-gray-500">
+
+            No Data Found
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    @if(showModal){
+
+    <app-ai-complaints-modal [aiResponse]="selectedRow?.allAIResponse"
+      [departmentActionRequest]="selectedRow?.aiRequestForDepartmentActionTaken" (closeModal)="closeAnalysisModal()">
+    </app-ai-complaints-modal>
+
+    }
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- PAGINATION -->
+  <!-- ===================================================== -->
+
+  
+  <div  *ngIf="isNumberOfRecord"  class="flex flex-col gap-4 border-t border-gray-200 p-4 md:flex-row md:items-center md:justify-between">
+
+    <!-- RECORD INFO -->
+
+    <div class="text-sm text-gray-600 dark-text">
+
+      Showing
+
+      <span class="font-semibold">
+        {{ startRecord }}
+      </span>
+
+      -
+
+      <span class="font-semibold">
+        {{ endRecord }}
+      </span>
+
+      of
+
+      <span class="font-semibold">
+        {{ serverMode ? totalRecords : filteredData.length }}
+      </span>
+
+    </div>
+
+    <!-- PAGINATION -->
+
+    <div class="flex items-center gap-2">
+
+      <button (click)="prevPage()" [disabled]="currentPage === 1"
+        class="rounded-lg border border-gray-300 px-3 py-2 text-sm disabled:opacity-50">
+
+        Prev
+
+      </button>
+
+      <button *ngFor="let page of visiblePages" (click)="changePage(page)"
+        class="h-9 min-w-[36px] rounded-lg text-sm font-medium" [ngClass]="{
+          'bg-blue-600 text-white': page === currentPage,
+          'border border-gray-300 hover:bg-gray-100': page !== currentPage
+        }">
+
+        {{ page }}
+
+      </button>
+
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages"
+        class="rounded-lg border border-gray-300 px-3 py-2 text-sm disabled:opacity-50">
+
+        Next
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

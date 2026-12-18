@@ -1,0 +1,52 @@
+<h1 class="mb-6 text-center text-3xl font-bold text-blue-900">
+  Revert Patal Resolution File
+</h1>
+
+<div class="mb-4 flex flex-wrap items-center gap-6 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+
+  <div class="flex items-center gap-2">
+    <span class="h-4 w-4 rounded border border-green-300 bg-green-100"></span>
+    <span class="text-sm font-medium text-gray-700">
+      <strong>Green Header:</strong> New E-Office File
+      Highlighted in green to indicate a file recently received from the E-Office System./
+      हरे रंग से प्रदर्शित फ़ाइल E-Office System से हाल ही में प्राप्त हुई नई फ़ाइल को दर्शाती है।
+    </span>
+  </div>
+
+  <!-- <div class="flex items-center gap-2">
+    <span class="h-4 w-4 rounded border border-gray-300 bg-white"></span>
+    <span class="text-sm font-medium text-gray-700">
+      <strong>White Row:</strong> Existing / Previously Imported File
+    </span>
+  </div> -->
+
+</div>
+
+
+<div class="mb-4 flex justify-start mx-2 mt-2">
+
+  <button
+    type="button"
+    (click)="revertSelected()"
+    [disabled]="selectedRows.length === 0"
+    class="inline-flex items-center gap-1 rounded-md bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700 disabled:bg-gray-300"
+  >
+    Revert File ({{ selectedRows.length }})
+  </button>
+
+</div>
+<app-common-reusable-table 
+#commonTable
+ [columns]="columns" 
+   [data]="table.tableData()"
+  [serverMode]="true"
+   [loading]="table.loading()"
+    [currentPage]="table.currentPage()"
+     [pageSize]="table.pageSize()"
+  [totalRecords]="table.totalRecords()"
+   (pageChange)="onPageChange($event)"
+    (searchChange)="onSearchChange($event)"
+  (sortChange)="onSortChange($event)"
+   (pageSizeChange)="onPageSizeChanged($event)"
+   (rowSelectionChange)="onSelectionChange($event)">
+</app-common-reusable-table>
